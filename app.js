@@ -50,8 +50,8 @@ if (!Number.isInteger(stage) || !stages[stage]) stage=3;
 let acknowledged = saved('ack',false);
 let period = 7;
 let selection = 'soil';
-let model = true;
-let spinPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let model = false; // Start with the field artwork; interactive 3D remains available.
+let spinPaused = true; // Rotation is opt-in to avoid distracting motion.
 const pages = {
  overview:['Overview','Your tomato crop and environmental conditions at a glance.'],
  monitoring:['Field Monitoring','Inspect simulated soil, environmental, and rainfall readings.'],
@@ -64,6 +64,7 @@ const pages = {
  about:['About Project','A community project for small-scale tomato growers.']
 };
 const main = document.querySelector('#main');
+document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); main.focus(); main.scrollIntoView({block:'start'}); });
 const dateLabel = date => date.toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const panel = (title,body) => '<section class="panel"><h2>'+title+'</h2>'+body+'</section>';
 const paragraph = text => '<p class="muted">'+text+'</p>';
@@ -111,10 +112,10 @@ function scene(){
   return '<div class="scene" aria-hidden="true"><div class="tile-bottom"></div><div class="tile-wall"></div><div class="tile-wall right"></div><div class="tile-wall back"></div><div class="tile-wall left"></div><div class="tile"></div>'+plants+'</div>';
 }
 function overview(){
-  const stagePanel = '<section class="panel"><div class="panel-header"><div><h2>Crop Overview</h2><p class="muted">Tomato growth cycle</p></div></div><div class="stage-card"><span class="metric-icon">'+icon('leaf')+'</span><div><strong>'+stages[stage]+'</strong><small>Stage '+(stage+1)+' of '+stages.length+' · Tomato</small></div></div><div class="progress" aria-hidden="true">'+stages.map((_,i)=>'<span class="'+(i<=stage?'done':'')+'"></span>').join('')+'</div><div class="stages-caption"><span>Nursery</span><span>Harvest</span></div>'+link('crop','View crop timeline')+'</section>';
-  return '<section class="hero"><div class="hero-content"><span class="eyebrow"><i></i> TOMATO FIELD PROTOTYPE</span><h2>Know your field.<br><em>Grow smarter.</em></h2><p>Monitor soil, weather, and tomato growth from one dashboard.</p>'+button('monitoring','Explore field data')+'</div><div class="art '+(model?'model':'')+'" id="art"><img class="hero-image" src="assets/tomato-field.webp" alt="3D render of tomato plants growing on a raised soil bed">'+scene()+'</div><div class="field-controls"><button type="button" class="view-control" id="spin-control">Pause rotation</button><button type="button" class="view-control" id="view-control" aria-pressed="'+model+'">'+icon('cube')+(model?'Field artwork':'3D field view')+'</button></div></section>'+
-    '<div class="section-bar"><h2>Field Readings</h2><a href="#monitoring">View all readings '+icon('arrow')+'</a></div>'+readings()+
-    '<div class="lower">'+chartPanel(metrics[0])+stagePanel+'</div>';
+  const stagePanel = '<section class="panel crop-summary"><div class="panel-header"><div><h2>Crop Overview</h2><p class="muted">Tomato growth cycle</p></div></div><div class="stage-card"><span class="metric-icon">'+icon('leaf')+'</span><div><strong>'+stages[stage]+'</strong><small>Stage '+(stage+1)+' of '+stages.length+' · Tomato</small></div></div><div class="progress" aria-hidden="true">'+stages.map((_,i)=>'<span class="'+(i<=stage?'done':'')+'"></span>').join('')+'</div><div class="stages-caption"><span>Nursery</span><span>Harvest</span></div>'+link('crop','View crop timeline')+'</section>';
+  return '<section class="hero"><div class="hero-content"><span class="eyebrow"><i></i> FIELD 01 / TOMATO PROTOTYPE</span><h2>Know your field.<br><em>Grow smarter.</em></h2><p>A clearer view of soil, weather and crop development — all in one workspace.</p>'+button('monitoring','Explore field data')+'</div><div class="art '+(model?'model':'')+'" id="art"><img class="hero-image" src="assets/tomato-field.webp" alt="3D render of tomato plants growing on a raised soil bed">'+scene()+'</div><div class="field-caption"><span>01 / TOMATO</span><small>Illustrative field model</small></div><div class="field-controls"><button type="button" class="view-control" id="spin-control">Pause rotation</button><button type="button" class="view-control" id="view-control" aria-pressed="'+model+'">'+icon('cube')+(model?'Field artwork':'3D field view')+'</button></div></section>'+
+    '<div class="section-bar"><div><span class="section-kicker">01 / ENVIRONMENT</span><h2>Field readings</h2></div><a href="#monitoring">View all readings '+icon('arrow')+'</a></div>'+readings()+
+    '<div class="section-bar overview-secondary"><div><span class="section-kicker">02 / FIELD INTELLIGENCE</span><h2>Trends &amp; growth</h2></div><span class="muted">Simulated observations</span></div><div class="lower">'+chartPanel(metrics[0])+stagePanel+'</div>';
 }
 function monitoring(detail){
   const metric = metrics.find(item=>item.key===detail);
@@ -162,6 +163,7 @@ function connectScene(){
   function updateImage(){
     art.classList.add('with-image');
   }
+  image.addEventListener('error',()=>{ model=true; updateView(); });
   image.addEventListener('load',updateImage);
   if(image.complete && image.naturalWidth) updateImage();
   let drag, pitch=59, yaw=-33;
@@ -241,7 +243,7 @@ function render(){
     if(active)anchor.setAttribute('aria-current','page');else anchor.removeAttribute('aria-current');
   });
   const date = '<span class="date">'+icon('calendar')+today.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'</span>';
-  main.innerHTML='<div class="page-heading"><div><h1>'+ (page==='overview'?'Farm Overview':title)+'</h1><p>'+description+'</p></div>'+(page==='overview'?date:'')+'</div>'+views[page](detail);
+  main.innerHTML='<div class="page-heading"><div><span class="section-kicker page-kicker">AGRISENSE / FIELD WORKSPACE</span><h1>'+ (page==='overview'?'Farm Overview':title)+'</h1><p>'+description+'</p></div>'+(page==='overview'?date:'')+'</div>'+views[page](detail);
   if(page==='overview')connectScene();
   if(page==='history')fillHistory();
 }
