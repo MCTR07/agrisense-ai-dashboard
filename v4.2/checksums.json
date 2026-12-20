@@ -1,0 +1,11 @@
+{
+  "dist/engine/ort-wasm-simd-threaded.jsep.mjs": "08fb86ec433c78bfb032c5d84a68b8e8e5a8d81268fa39e24314179a5767a5b9",
+  "dist/engine/transformers.min.js": "aa5002b70e789798da263f5f99c62bd3e8fcd0c119258a493c40c180648365fa",
+  "dist/engine/ort-wasm-simd-threaded.mjs": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+  "dist/engine/leaf.onnx": "53150ffca7f23ab8a0a9e5eabf3081701aedc3fa27e2209e4a58c6ee6e997981",
+  "dist/engine/ort-wasm-simd-threaded.jsep.wasm": "c46655e8a94afc45338d4cb2b840475f88e5012d524509916e505079c00bfa39",
+  "dist/engine/ort.wasm.min.mjs": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265",
+  "dist/engine/ort-wasm-simd-threaded.wasm": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+  "dist/voice/espeak-ng.js": "406c6655a6cacf34d84fc69dc4478c81b71518809080ce2d05df1b706d76429d",
+  "dist/voice/espeak-ng.wasm": "10d24bb7e4124e983aa9cd8cd96c52c8ea4b607d81956ec70846684e2827d532"
+}

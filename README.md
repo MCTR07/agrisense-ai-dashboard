@@ -13,6 +13,10 @@
 
 ---
 
+## Latest release
+
+[AgriSense v4.2](./v4.2/) includes live weather, guided chat, optional on-device generation, leaf screening and forecast evaluation. The overview below describes the original demo at the repository root.
+
 ## Overview
 
 AgriSense AI brings soil moisture, environmental conditions and crop growth into a single, lightweight dashboard. Built as an agricultural IoT and AI/ML community project, it explores how field observations can support more informed crop management.
