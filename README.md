@@ -1,29 +1,10 @@
-# AgriSense AI v2 · Field Weather
-
-A tomato-growing dashboard for India. Search by town, select GPS with permission, or enter coordinates. The default area is Bengaluru.
-
-## Run locally
-
-```sh
-git clone --branch v2 --single-branch https://github.com/MCTR07/agrisense-ai-dashboard.git
-cd agrisense-ai-dashboard
-python3 -m http.server 8000
-```
-
-Open [localhost:8000](http://localhost:8000). No build step or API key is required. Use HTTPS or localhost for GPS.
-
-## What to try
-
-- Search for Kolar, Karnataka and check the coordinates and IST timestamp.
-- Review the seven-day forecast, wind, air humidity, rain, soil moisture by depth and surface temperature.
-- Select 7, 14 or 30 completed days of rainfall. Choose a bar for the daily summary. CSV includes the selected history and seven forecast days.
-- Save a plot name, tomato stage, rain reading, probe index and notes. Reload to check persistence. Each location has one editable record per IST day.
-- Open **3D demo** for the original simulated dashboard.
-
-## Data and privacy
-
-[Open-Meteo](https://open-meteo.com/) supplies weather model estimates and forecasts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Search uses Open-Meteo geocoding with GeoNames. The dashboard queries the service on load, on location change and every 30 minutes while open. If refresh fails, check the saved timestamp. The bundled Bengaluru snapshot is dated 20 December 2026. IMD links open official reports for manual comparison.
-
-Search terms and selected coordinates go to the data provider. Browser storage holds the latest response, area and field entries. Clearing browser data removes saved entries. CSV exports include coordinates and manual measurements. Notes and plot names stay in the browser.
-
-The field checks use illustrative rules. No trained model, ESP32 feed, automated irrigation or cloud account is connected. Modelled soil water content and the manual probe index are different quantities.
+# AgriSense AI v3
+Serve with python3 -m http.server 8000 -d dist and visit http://localhost:8000.
+Use Node.js 22+ to run node qa.cjs and node validation/score.cjs from this folder.
+No API key is needed. Weather queries send coordinates to Open-Meteo. Field notes stay local.
+The four-language chat matches six topics against expressions and responds using local data and templates. It does not use a generative language model.
+Hourly fixtures for Bengaluru and Kolar are from Open-Meteo (https://open-meteo.com, CC BY 4.0). They are weather model outputs, not sensor observations.
+The test uses noon IST on 20 December 2026, a 28-day chronological holdout and the preceding 63 training pairs per site.
+It recomputes MAE and Brier scores from the exported row structure, verifies invariance when future records are removed, and rejects missing temperature history.
+The field application trains using the most recent available hour. Results change as time advances. The two example datasets are for reproduction only.
+See the Predictions panel for methods and baseline definitions. The rain target is accumulated precipitation of at least 1 mm in 24 hours. No hardware, field validation, cloud account or disease diagnostic model is included.

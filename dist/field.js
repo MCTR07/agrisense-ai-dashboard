@@ -21,14 +21,14 @@ function valid(x){
 }
 function use(l){
  if(!Number.isFinite(l.lat)||!Number.isFinite(l.lon)||l.lat<6||l.lat>38||l.lon<68||l.lon>98){$('results').textContent='Choose coordinates within the India region.';return}
- loc=l;save('area',l);$('picker').close();data=null
+ loc=l;save('area',l);$('picker').close();data=null;resetAdvice()
  for(const id of ['metrics','week','bars','soil','alerts'])$(id).replaceChildren()
  $('now').textContent='Loading '+loc.name+'…';$('csv').disabled=true
  $('locationBtn').textContent=loc.name+' ⌄';$('saved').textContent='';loadLog();update()
 }
 async function update(){
  const id=++request, k=key()
- busy=true;$('refresh').disabled=true;$('status').textContent='Updating '+loc.name+' from Open-Meteo…'
+ clearPrediction();busy=true;$('refresh').disabled=true;$('status').textContent='Updating '+loc.name+' from Open-Meteo…'
  let d,source
  try{
   d=await get('https://api.open-meteo.com/v1/forecast?latitude='+loc.lat+'&longitude='+loc.lon+'&'+query)
@@ -50,7 +50,7 @@ async function update(){
  }
  data=d
  $('status').textContent=source+' · '+d.current.time.replace('T',' ')+' IST · '+k+' · '+(cache?'Check dates before use':'30 min refresh')
- $('csv').disabled=false;render()
+ $('csv').disabled=false;render();forecastModel(id)
 }
 const rain=i=>{const a=data.daily.rain_sum[i],b=data.daily.showers_sum[i];return Number.isFinite(a)&&Number.isFinite(b)?a+b:null}
 function render(){
@@ -76,6 +76,7 @@ function historyChart(){
  });buttons[n-1].click()
 }
 function checks(){
+ watchField()
  const notes=['Check seedling trays for uneven moisture.','Inspect moisture around newly transplanted roots.','Check leaf growth and plant supports.','Inspect flowers and check root-zone moisture.','Check fruit supports and moisture consistency.','Inspect fruit maturity and access to the plot.']
  let list=[esc($('stage').value)+' · '+notes[$('stage').selectedIndex]]
  if(cache||!data||data.daily.time[30]!==ist())list.push('No current weather check available.')
