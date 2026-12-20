@@ -1,0 +1,98 @@
+{
+  "Bengaluru": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.9716&longitude=77.5946&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      13.0,
+      77.5
+    ],
+    "daily_sha256": "9bd6eadf661299ceb573ab9ed1d8e19d9e1e3cdfbd9442679abfe5c202539535"
+  },
+  "Kolar": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.136&longitude=78.129&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      13.25,
+      78.25
+    ],
+    "daily_sha256": "d1060490f3faeec91c151e75b984ea34bccb9d9f63bfd3a5055d5769d90afdb6"
+  },
+  "Chikkaballapur": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.435&longitude=77.731&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      13.5,
+      77.75
+    ],
+    "daily_sha256": "41993f5aba64b65adf56694f7c5fbe412518a0838b549190598191aaeff4f433"
+  },
+  "Mysuru": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.296&longitude=76.639&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      12.25,
+      76.75
+    ],
+    "daily_sha256": "e80fe03f91f139ae4dfbb29e92ca0bac9ba4583bbee57e64c1aedfc2ec25d658"
+  },
+  "Mandya": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=12.524&longitude=76.895&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      12.5,
+      77.0
+    ],
+    "daily_sha256": "4731ca1eb7b391c693442c5e521967d412ebb149e461ff41c39d4b45ebe6de35"
+  },
+  "Hassan": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.007&longitude=76.1&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      13.0,
+      76.0
+    ],
+    "daily_sha256": "d40436dfa59df78681e0d473d854c472a505353b840d80b333b75567e429d726"
+  },
+  "Tumakuru": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.34&longitude=77.1&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      13.25,
+      77.0
+    ],
+    "daily_sha256": "acdf9e869356830d1a43acaee672565f7518b7873d29b0c44705f93f28d5f1eb"
+  },
+  "Chitradurga": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.23&longitude=76.4&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      14.25,
+      76.5
+    ],
+    "daily_sha256": "5c6625732a391bcc389f7d4b1b8c6d5d9cdf8c6be3f1bd0a6201e12aff1d9440"
+  },
+  "Davanagere": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.464&longitude=75.922&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      14.5,
+      76.0
+    ],
+    "daily_sha256": "423f1b4c882425179918d7df09ff56fb85a27c817a11cd3a41304ad7d5e0cb64"
+  },
+  "Shivamogga": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.93&longitude=75.568&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      14.0,
+      75.5
+    ],
+    "daily_sha256": "f38e13500df1629b323221fce66d7ba2fd105fe9a326ba9f6346f7fd033b7cee"
+  },
+  "Belagavi": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.849&longitude=74.498&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      15.75,
+      74.5
+    ],
+    "daily_sha256": "98d73cde3a71cdd6a277f3e3d9b8e8deac4ec5e201332a6074d86994d991f039"
+  },
+  "Ballari": {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.14&longitude=76.92&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=Asia%2FKolkata&models=era5",
+    "grid": [
+      15.25,
+      77.0
+    ],
+    "daily_sha256": "93e10b6e932353c50585542fb496e7bdce633d4347e17095fd33b0e58fffd27f"
+  }
+}
