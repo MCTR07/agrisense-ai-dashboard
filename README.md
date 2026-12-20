@@ -1,108 +1,29 @@
-<div align="center">
-  <h1>AgriSense AI</h1>
-  <p><strong>Field intelligence, made simple.</strong></p>
-  <p>A crop monitoring and advisory dashboard for tomato growers.</p>
-  <img src="assets/tomato-field.webp" alt="Illustration of a tomato field on a raised soil bed" width="600">
-  <br><br>
-  <img src="https://img.shields.io/badge/HTML5-structure-253820?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-interface-253820?style=flat-square&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-vanilla-253820?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Status-prototype-B8D987?style=flat-square" alt="Prototype status">
-  <p><a href="#overview">Overview</a> · <a href="#features">Features</a> · <a href="#getting-started">Getting started</a> · <a href="#roadmap">Roadmap</a></p>
-</div>
+# AgriSense AI v2 · Field Weather
 
----
+A tomato-growing dashboard for India. Search by town, select GPS with permission, or enter coordinates. The default area is Bengaluru.
 
-## Overview
+## Run locally
 
-AgriSense AI brings soil moisture, environmental conditions and crop growth into a single, lightweight dashboard. Built as an agricultural IoT and AI/ML community project, it explores how field observations can support more informed crop management.
-
-> **Prototype:** All sensor readings are simulated. Advisory insights currently use example rules, not a trained AI model. Live hardware integration is planned.
-
-## Features
-
-| Module | What it offers |
-| :--- | :--- |
-| Field monitoring | Soil moisture, temperature, humidity and rainfall |
-| Analytics | Interactive 7-, 14- and 30-day trend charts |
-| 3D field view | Rotatable tomato plot with an alternative field artwork view |
-| Crop management | Six growth stages, from nursery to harvest |
-| Crop advisory | Rule-based guidance using example thresholds |
-| Alerts | Example low-moisture event with acknowledgement |
-| Historical data | 30 daily samples with date-range filtering |
-| Workspace | Responsive navigation and locally saved preferences |
-
-## System architecture
-
-**Planned IoT pipeline**
-
-```mermaid
-flowchart LR
-    A["Field sensors"] --> B["ESP32"]
-    B --> C["Wi-Fi / backend"]
-    C --> D["AgriSense dashboard"]
-    D --> E["Crop insights"]
-```
-
-The current browser-based prototype implements the dashboard and simulated data layer. Sensor calibration, ESP32 communication and the backend are future integration work.
-
-## Getting started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/MCTR07/agrisense-ai-dashboard.git
+```sh
+git clone --branch v2 --single-branch https://github.com/MCTR07/agrisense-ai-dashboard.git
 cd agrisense-ai-dashboard
+python3 -m http.server 8000
 ```
 
-Open `index.html` in a modern browser, or serve the folder locally:
+Open [localhost:8000](http://localhost:8000). No build step or API key is required. Use HTTPS or localhost for GPS.
 
-```bash
-python -m http.server 8000
-```
+## What to try
 
-Visit [localhost:8000](http://localhost:8000). No package installation, API key or build step is required. Python is only needed for the optional local server.
+- Search for Kolar, Karnataka and check the coordinates and IST timestamp.
+- Review the seven-day forecast, wind, air humidity, rain, soil moisture by depth and surface temperature.
+- Select 7, 14 or 30 completed days of rainfall. Choose a bar for the daily summary. CSV includes the selected history and seven forecast days.
+- Save a plot name, tomato stage, rain reading, probe index and notes. Reload to check persistence. Each location has one editable record per IST day.
+- Open **3D demo** for the original simulated dashboard.
 
-## Project structure
+## Data and privacy
 
-```text
-agrisense-ai-dashboard/
-├── assets/
-│   └── tomato-field.webp
-├── index.html
-├── styles.css
-├── app.js
-└── README.md
-```
+[Open-Meteo](https://open-meteo.com/) supplies weather model estimates and forecasts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Search uses Open-Meteo geocoding with GeoNames. The dashboard queries the service on load, on location change and every 30 minutes while open. If refresh fails, check the saved timestamp. The bundled Bengaluru snapshot is dated 20 December 2026. IMD links open official reports for manual comparison.
 
-## Technology
+Search terms and selected coordinates go to the data provider. Browser storage holds the latest response, area and field entries. Clearing browser data removes saved entries. CSV exports include coordinates and manual measurements. Notes and plot names stay in the browser.
 
-**Frontend** — HTML5, CSS3 and vanilla JavaScript  
-**Visualization** — SVG charts and CSS 3D transforms  
-**Storage** — Browser local storage for demo preferences  
-**Planned hardware** — ESP32, capacitive soil moisture probe, DHT11 and tipping-bucket rain gauge
-
-## Roadmap
-
-- [x] Responsive field dashboard
-- [x] Simulated sensor records and trend visualization
-- [x] Interactive crop timeline and field model
-- [x] Rule-based advisory and example alerts
-- [ ] Calibrate physical sensors and integrate ESP32
-- [ ] Connect a live data backend
-- [ ] Evaluate predictive models using validated field data
-
-## Academic project
-
-New Horizon College of Engineering · Department of Artificial Intelligence and Machine Learning  
-Community Project Using Innovation and Design Thinking
-
-Built to explore practical crop monitoring for small-scale tomato growers.
-
----
-
-<div align="center">
-  <strong>Know your field. Grow smarter.</strong>
-  <br>
-  <sub>AgriSense AI · Agricultural intelligence prototype</sub>
-</div>
+The field checks use illustrative rules. No trained model, ESP32 feed, automated irrigation or cloud account is connected. Modelled soil water content and the manual probe index are different quantities.

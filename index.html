@@ -1,36 +1,26 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101611">
-<title>AgriSense AI — Field Dashboard</title>
-<link rel="stylesheet" href="styles.css">
-<script src="app.js" defer></script>
-</head>
-<body>
-<aside class="sidebar" id="sidebar">
-  <a class="brand" href="#overview"><span class="brand-icon" data-icon="sprout"></span><span>AgriSense<span class="brand-ai"> AI</span><small>CROP INTELLIGENCE</small></span></a>
-  <nav aria-label="Main navigation">
-    <div class="nav-label">WORKSPACE</div>
-    <a href="#overview" data-icon="grid">Overview</a>
-    <a href="#monitoring" data-icon="pulse">Field Monitoring</a>
-    <a href="#analytics" data-icon="chart">Analytics</a>
-    <a href="#crop" data-icon="leaf">Crop Management</a>
-    <div class="nav-label second">INSIGHTS</div>
-    <a href="#advisory" data-icon="sparkles">Crop Advisory</a>
-    <a href="#alerts" data-icon="bell">Alerts <span class="nav-count" id="alert-count">1</span></a>
-    <a href="#history" data-icon="history">Historical Data</a>
-    <div class="nav-label second">PROJECT</div>
-    <a href="#settings" data-icon="settings">Settings</a>
-    <a href="#about" data-icon="info">About Project</a>
-  </nav>
-  <div class="sidebar-bottom"><div class="avatar">AS</div><div><strong>AgriSense Lab</strong><small>Project workspace</small></div></div>
-</aside>
-<div class="workspace">
-<header class="topbar"><div class="breadcrumb"><button class="menu icon-button" id="menu" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button><span>Workspace</span><span data-icon="chevron"></span><strong id="crumb">Overview</strong></div><div class="top-actions"><span class="demo"><i></i> Demo mode</span><a href="#alerts" class="icon-button notification" aria-label="View alerts" data-icon="bell"><b></b></a></div></header>
-<main id="main"></main>
-<footer><span>AgriSense AI · NHCE AIML</span><span>Simulated data · Monitoring & advisory only</span></footer>
-</div>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgriSense AI • Field weather</title><link rel="stylesheet" href="field.css"><script defer src="field.js"></script></head>
+<body><header><div class="bar"><a class="brand" href="#weather"><svg viewBox="0 0 36 36" width="34" fill="#21563c"><path d="M17 32V19Q2 19 2 5Q18 5 19 17Q21 3 35 3Q35 19 21 20V32Z"/></svg>AgriSense AI <small>v2</small></a><nav><a href="#weather">Weather</a><a href="#rain">Rainfall</a><a href="#field">My field</a><a href="demo/index.html">3D demo ↗</a></nav><button id="locationBtn">Bengaluru ⌄</button></div></header>
+<main>
+<section id="weather"><div class="row"><h1>Field weather</h1><button id="refresh">↻ &nbsp; Refresh</button></div><p id="status" role="status">Requesting Open-Meteo data…</p>
+<div class="hero"><div id="now"></div></div>
+<div class="metrics" id="metrics"></div>
+<article><div class="row"><h2>7-day forecast</h2><span>India time · IST</span></div><div id="week"></div><p>High / low · maximum rain chance · rain + showers · maximum wind</p></article></section>
+<section id="rain"><div class="row"><h2>Rainfall history</h2><button id="csv" disabled>↓ &nbsp; Daily CSV</button></div>
+<article><label>Completed days <select id="period"><option>30</option><option>14</option><option>7</option></select></label><div id="bars"></div>
+<p>Model estimates for midnight to midnight IST. Select a bar for its daily report. IMD station totals may use different reporting periods.</p>
+<div class="links"><a href="https://mausam.imd.gov.in/responsive/rainfallinformation.php" target="_blank" rel="noopener">IMD district rainfall ↗</a><a href="https://mausam.imd.gov.in/responsive/rainfall_page_station_rainfall.php" target="_blank" rel="noopener">Station reports ↗</a><a href="https://mausam.imd.gov.in/imd_latest/contents/Todaysweather_mc.php?id=13" target="_blank" rel="noopener">Bengaluru bulletin ↗</a></div></article></section>
+<section id="field"><h2>My tomato field</h2><div class="pair"><article><h3>Crop & observations</h3><p>Stored in this browser for the selected coordinates. No cloud account or sensor connected.</p>
+<form id="farm"><label>Plot name<input id="plot" maxlength="48" placeholder="North plot"></label><label>Growth stage<select id="stage"><option>Nursery</option><option>Transplanting</option><option>Vegetative growth</option><option>Flowering</option><option>Fruit development</option><option>Harvest</option></select></label>
+<label>Today’s measured rain (mm)<input id="manual" type="number" min="0" step="any" placeholder="Optional"></label>
+<label>Probe moisture index (%)<input id="probe" type="number" min="0" max="100" step="any" placeholder="Optional"></label>
+<label>Field notes<textarea maxlength="500" id="notes" rows="2"></textarea></label><button class="primary">Save today’s entry</button> <button type="button" id="clear">Clear this plot</button>
+<p id="saved" role="status"></p></form><details><summary>Saved field log</summary><div id="entries"></div></details></article>
+<div><article><h3>Soil profile</h3><div id="soil"></div><p>Hourly model estimates in m³/m³. These are separate from the moisture index measured by your field probe.</p></article>
+<article><h3>Field checks</h3><div id="alerts"></div><p>Example rules for review only. No ML predictions or automatic irrigation. See <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD warnings ↗</a> for official alerts.</p></article></div></div></section>
+<footer>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · CC BY 4.0 · Location search via GeoNames · Refreshes every 30 minutes while open. Field entries stay on this device. Selected coordinates go to Open-Meteo.</footer>
+</main>
+<dialog id="picker"><div class="row"><h2>Choose an area</h2><button id="close" aria-label="Close">×</button></div>
+<form id="search"><label>Indian village, town or city<input id="place" required minlength="2" maxlength="90" placeholder="Try Kolar"></label><button class="primary">Search India</button> <button type="button" id="gps">Use GPS</button></form>
+<p>Search terms or coordinates go to Open-Meteo. GPS requires permission. Choose the nearest town if your village is missing.</p><div id="results" role="status"></div>
+<form id="coords"><div class="pair"><label>Latitude<input type="number" id="lat" min="6" max="38" step="any" required></label><label>Longitude<input type="number" id="lon" min="68" max="98" step="any" required></label></div><button>Use coordinates</button></form></dialog>
+</body></html>
